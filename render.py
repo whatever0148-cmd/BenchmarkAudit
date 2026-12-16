@@ -25,10 +25,10 @@ def page(n,body,b,draw):
     y=766
     if draw:
         txt(46,806,'AI   /   BENCHMARK RELIABILITY                                  RESEARCH NOTE     01','B',8,teal)
-        txt(566,806,'16 DEC 2026','B',8,gray,True)
+        txt(566,806,'17 DEC 2026','B',8,gray,True)
         box(46,790,520,1,teal)
         box(46,42,520,1,gray)
-        txt(46,24,'MUHAMMAD AHMAD     /     WORKING DRAFT     /     AUTHOR REVIEW PENDING','B',7.6,gray)
+        txt(46,24,'MUHAMMAD AHMAD     /     WORKING DRAFT     /     NOT PEER REVIEWED','B',7.6,gray)
         txt(566,24,f'{n:02}   /   08','B',8,teal,True)
     for line in body.strip().splitlines():
         if not line:continue

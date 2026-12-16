@@ -12,6 +12,10 @@ Select **Load example** and set **k = 2**. Atlas gets all five answers right. Bo
 
 Reset the example. This time, suppose a reviewer confirms C and D unchanged. Mark them trusted and run the audit again. **Only E remains.** Confirm E and neither rival has enough opportunities left to tie. If a reviewer finds an error, correct it and recompute the ranking.
 
+## Why a correction can mean more work
+
+Run `python plan.py example.csv 2 --trusted C` to confirm C unchanged. Only D and E remain. Then run `python plan.py corrected-demo.csv 1 --trusted C`. The [corrected file](corrected-demo.csv) changes only the label for C. Atlas leads 4 to 2 against each rival. A single further error on any of A, B, D or E could erase a lead, so all four need review.
+
 ## When the shortcut fails
 
 Progress picks rows that help several comparisons at once. On one deliberately difficult example it chose **282 rows** where **66** were enough. See the appendix for the construction. Use the exact solver when the cost of extra reviews matters.
@@ -20,7 +24,7 @@ For the exact answer on the original example, install the dependencies in requir
 
 ## Research status
 
-Muhammad Ahmad initiated this independent project. OpenAI Codex developed the analysis, ran the experiments and drafted the paper. Personal validation and peer review are pending. Feedback on the proofs, implementation and related work is welcome via Issues.
+Muhammad Ahmad initiated this independent project, reviewed the draft and made edits. OpenAI Codex developed the analysis, ran the experiments and drafted the paper. Independent verification and peer review are pending. Feedback on the proofs, implementation and related work is welcome via Issues.
 
 ## Browser audit and follow up experiment | December 2026
 

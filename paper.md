@@ -12,6 +12,8 @@ For fixed predictions, we ask how few labels a reviewer must confirm to keep the
 ### One decision, three checks
 Atlas answers all five questions correctly. Birch misses A, C, D and E. Cedar misses B, C, D and E. If two of Birch’s misses turn out to be errors in the key, Birch ties Atlas. Even against Birch alone, we must confirm three of its four misses. Which three? Choose C, D and E. Cedar missed them too, so the same three checks protect both leads.
 
+If the reviewer confirms C, only D and E remain. But suppose the key for C changes from 0 to 1. Atlas now leads 4 to 2 against each rival. Even with only one possible error left, all four remaining labels need review. A can give Birch a tie, B can give Cedar a tie, and D or E can give both a tie. A correction can make the review list longer.
+
 @diagram
 
 > What the result means | If all selected labels are confirmed and at most k unchecked labels are wrong, the reported winner stays strictly ahead. No experiment here establishes that either condition holds in deployment.
@@ -125,7 +127,7 @@ The audit assumes perfect reviews, equal costs, a fixed test set, fixed predicti
 The single rival formula passed 20,736 checks against direct removal. The verification script enumerated every review subset and every allowed relabeling on 324 random instances with a unique leader among 550 draws of two to seven rows. It also checked all 71 nonempty labeled simple graphs on two through four vertices and four sizes of the greedy counterexample. These checks support the implementation. The proofs carry the general claims.
 
 ### Contributions and status
-Muhammad Ahmad requested a useful AI research project and is the intended student author for review. OpenAI Codex proposed the question, derived the arguments, implemented the software, ran the experiments and drafted this manuscript. Independent student validation, further contributions and approval remain pending. This draft has no institutional endorsement, peer review or publication status.
+Muhammad Ahmad initiated the project, reviewed the draft and made edits. OpenAI Codex proposed the research question, developed the arguments, implemented the software, ran the experiments and drafted the manuscript. Independent verification and peer review remain open.
 
 @refs
 ---
