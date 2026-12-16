@@ -29,7 +29,7 @@ def page(n,body,b,draw):
         box(46,790,520,1,teal)
         box(46,42,520,1,gray)
         txt(46,24,'MUHAMMAD AHMAD     /     WORKING DRAFT     /     NOT PEER REVIEWED','B',7.6,gray)
-        txt(566,24,f'{n:02}   /   08','B',8,teal,True)
+        txt(566,24,f'{n:02}   /   10','B',8,teal,True)
     for line in body.strip().splitlines():
         if not line:continue
         if line.startswith('@'):

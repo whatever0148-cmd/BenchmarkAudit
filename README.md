@@ -33,3 +33,17 @@ Muhammad Ahmad initiated this independent project, reviewed the draft and made e
 [Read the new experiment](replication/REPORT.md). This separately scripted synthetic test was performed by Codex for Muhammad Ahmad. It is not independent human verification. It supplements the original paper and does not change its results.
 
 To check the browser implementation after installing the Python dependencies and Node 20 or newer, run python csv-tests/reference.py from this directory.
+
+## LP review experiment
+
+Run `python compare_lp.py` from the repository root after installing requirements.txt. Save a copy of [the results](lp-results.csv) before rerunning because timings change. The browser still uses Progress. Both experimental heuristics report counts only.
+
+The benchmark follows follow.py for 16 bootstrap trees per split and replication/replicate.py for six synthetic classifiers. Seeds 100 through 129 use budgets 2, 5 and 10 on the trees, with budget 1 also included for synthetic data. Excluding tied leaders leaves 264 of 300 comparisons. The six constructed cases use the number of rivals in place of the seed. The LP code adapts a supplied review proposal and checks residual feasibility even when fractional branch variables accompany integral review counts.
+
+| Cases | Exact matches for Progress | Exact matches for LP Progress | Median time in ms for Progress / LP / exact |
+| --- | ---: | ---: | --- |
+| Binary trees | 50/69 | 69/69 | 1.589 / 0.993 / 4.534 |
+| Digits trees | 86/87 | 37/87 | 9.938 / 1.567 / 0.943 |
+| Four class synthetic | 108/108 | 92/108 | 1.220 / 0.732 / 0.627 |
+
+These are single run wall times including zero cost cases, excluding training. Fixed execution order and solver startup can affect them. The rounded LP objective is a numerical lower bound estimate. The shorter feasible count matched the optimum in 263 of 264 comparisons. This rule was selected after inspection. The one exception was Digits seed 119 with budget 10. See pages 9 and 10 for the proof and limitations.

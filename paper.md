@@ -127,7 +127,7 @@ The audit assumes perfect reviews, equal costs, a fixed test set, fixed predicti
 The single rival formula passed 20,736 checks against direct removal. The verification script enumerated every review subset and every allowed relabeling on 324 random instances with a unique leader among 550 draws of two to seven rows. It also checked all 71 nonempty labeled simple graphs on two through four vertices and four sizes of the greedy counterexample. These checks support the implementation. The proofs carry the general claims.
 
 ### Contributions and status
-Muhammad Ahmad initiated the project, reviewed the draft and made edits. OpenAI Codex proposed the research question, developed the arguments, implemented the software, ran the experiments and drafted the manuscript. Independent verification and peer review remain open.
+Muhammad Ahmad initiated the project, reviewed and edited the draft and supplied a technical review proposing the multiclass example and LP variant. OpenAI Codex proposed the original question, developed arguments and code, adapted the review, ran the experiments and drafted the manuscript. Independent verification and peer review remain open.
 
 @refs
 ---
@@ -137,7 +137,7 @@ Extend Theorem 2 by using k common anchors and k − 2 private rows for each edg
 
 For the lower bound leave all private rows and a maximum independent set unchecked. For the upper bound first suppose all anchors are checked. If S is the set of unchecked vertices, each edge internal to S forces at least one private check. For k = 2 an internal edge is impossible. Removing one endpoint of each internal edge yields an independent set, so |S| minus the internal edge count is at most α. Adding unchecked private rows gives the claimed bound.
 
-If t ≥ 1 anchors remain unchecked, remove every unchecked nonisolated vertex from the unchecked set and replace it with a private row of an incident edge. This is feasible because on each edge the available capacity k − 1 − t is at most k − 2, so each such vertex has room for a replacement after removal. Thus the total is at most t + (k − 1 − t)m + I ≤ (k − 2)m + α since m ≥ 1 and 1 + I ≤ α. Subtracting from the total row count gives k plus the vertex cover number. The script checked 497 graph and budget pairs for k from 2 through 8.
+If t ≥ 1 anchors remain unchecked, each edge has room for at most k − 1 − t unchecked private rows and endpoints combined. Sum over edges. Every unchecked nonisolated vertex counts at least once. Adding the anchors and at most I isolated vertices gives t + (k − 1 − t)m + I ≤ (k − 2)m + α since m ≥ 1 and 1 + I ≤ α. Subtracting from the total row count gives k plus the vertex cover number. The script checked 497 graph and budget pairs for k from 2 through 8.
 
 ### B   Binary Progress can lose a logarithmic factor
 With two classes and d ≤ 2k each rival needs max(0, u − floor((d − 1)/2)) checks. Each unchecked two helps that rival while it has unmet demand. This is greedy multicover. Let Q be total initial demand and b > 0 the optimum. At residual demand R, the original optimal rows still available jointly meet all remaining demands. Their summed individual gains are at least R. Progress therefore removes at least R/b units per step. Charging each unit at most b/R bounds the cost by b times the Qth harmonic number, following the classical covering argument [9].
@@ -145,3 +145,41 @@ With two classes and d ≤ 2k each rival needs max(0, u − floor((d − 1)/2)) 
 For a lower bound use Theorem 2 with r ≥ 2 left vertices. At each level i from r down to 1, add floor(r/i) right vertices, each touching a disjoint group of i left vertices within that level. Order the rows as anchors, right vertices in descending levels, then left vertices. The anchors go first. At level i each left degree remaining is at most i, so ties favor the right side. Progress checks every right vertex. The left side is a minimum cover by the level one matching.
 
 > At r = 64, Progress used 282 checks. The optimum is 66. The ratio grows without bound because the sum of floor(r/i) is at least r times the rth harmonic number minus r.
+---
+# When two weak checks work together
+### C   A three class example with a linear gap
+Let k = 2 and take r ≥ 2 rivals. All r + 4 labels are zero. On two shared rows the leader predicts 0 and all rivals predict 1. On two more shared rows the leader predicts 1 and all rivals predict 2. Finally, give each rival one private row where it alone predicts 1 and everyone else predicts 0.
+
+The leader gets r + 2 answers right. Each rival gets r − 1 right. Against any rival the margin is three, with three rows of damage two and two rows of damage one.
+
+### Why Progress spends r + 2 checks
+For each rival, the minimum individual demand starts at three. Each of the first two shared rows lowers every rival’s demand by one. A private row helps just one rival. Neither of the shared rows of damage one lowers any demand on its own. Progress therefore checks both shared rows of damage two first.
+
+Each rival now has one private two and the same two shared ones. Removing a single one still leaves a possible loss of three, enough to tie. Removing the private two leaves a loss of two. Progress checks every private row.
+
+### Why four checks suffice and three cannot
+Confirm all four shared rows. The only remaining loss against any rival is two. Conversely, a list of length three would have to meet each rival’s demand of three using only rows that affect every rival. Those rows are shared. Any three shared checks leave at least one shared row and a private two for each rival. Their combined loss is at least three. Thus the minimum is four.
+
+> With 64 rivals, Progress used 66 checks and the exact solver used four. The ratio (r + 2)/4 grows linearly. The binary logarithmic bound in Appendix B cannot extend to this setting.
+
+The two shared ones have no individual gain at the critical step, yet together they finish every comparison. This explains why the greedy proof for binary predictions breaks down. We reproduced the counts for r = 2, 4, 8, 16, 32 and 64.
+---
+# A second way to choose checks
+### D   Use a linear relaxation to guide selection
+LP Progress groups identical rows. It relaxes the integer program on page 3 by allowing fractional group counts and branch variables. For each rival, at least q rows with positive damage must be checked. This inequality alone suffices for a column of zeros and twos. For other columns we keep the weighted constraint whenever the margin is at most k, since the alternative bound k + u cannot certify a strict lead there.
+
+After each solve, commit the whole units of each group count. If none are available, take one row from the group with the largest fraction of its remaining rows selected. Break ties by Progress gain, then group order. Recompute the actual demands after every step. Whole row counts can coexist with fractional branch variables. We check the final residual loss directly.
+
+### Matched comparisons
+We reused the two tree datasets from the follow up and a separate four class synthetic experiment. We excluded tied leaders. A match means the same review count as the exact solver. Different rows may achieve it.
+
+> Binary trees   |   Progress matched 50 of 69. LP Progress matched 69 of 69 and saved 23 checks in total.
+> Digits trees   |   Progress matched 86 of 87. LP Progress matched 37 of 87 and cost 1,292 extra checks relative to Progress.
+> Synthetic   |   Progress matched 108 of 108. LP Progress matched 92 of 108 and cost 118 extra checks relative to Progress.
+
+On the six constructed cases from Appendix C, LP Progress always used four checks. Its rounded initial lower bound was only three. These six cases are separate from the 264 comparisons above.
+
+### What to use
+After seeing these results, we compared the smaller of the two feasible counts with the exact minimum. It matched in 263 of 264 comparisons and missed once on Digits (seed 119, k = 10). The exact count was 466, Progress used 467 and LP Progress used 486. This retrospective choice requires running both methods. The experiments share data, include zero cost cases and cannot establish a future success probability.
+
+For exact planning, use the integer solver. The experimental scripts compare counts only. Run compare_lp.py to reproduce the comparison. The file lp-results.csv includes timings and both lower bounds.
