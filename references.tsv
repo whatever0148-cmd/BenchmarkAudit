@@ -1,0 +1,10 @@
+[1] Northcutt, Athalye & Mueller. Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks (2021).	https://arxiv.org/abs/2103.14749
+[2] Bertsimas & Sim. The Price of Robustness (2004).	https://doi.org/10.1287/opre.1030.0065
+[3] Izza et al. Distance Restricted Explanations. KR (2024).	https://proceedings.kr.org/2024/45/kr2024-0045-izza-et-al.pdf
+[4] Contet, Grandi & Mengin. Abductive and Contrastive Explanations for Scoring Rules in Voting (2024).	https://arxiv.org/abs/2408.12927
+[5] Peterson et al. Human Uncertainty Makes Classification More Robust (2019).	https://arxiv.org/abs/1908.07086
+[5] CIFAR 10H. Raw response archive and count matrix.	https://github.com/jcpeterson/cifar-10h
+[6] Scikit learn. Toy datasets including Digits, Wine and Wisconsin breast cancer.	https://scikit-learn.org/stable/datasets/toy_dataset.html
+[7] Karp. Reducibility Among Combinatorial Problems (1972). Node Cover.	https://doi.org/10.1007/978-1-4684-2001-2_9
+[8] SciPy. Mixed integer linear programming with HiGHS.	https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html
+[9] Chvátal. A Greedy Heuristic for the Set Covering Problem (1979).	https://doi.org/10.1287/moor.4.3.233

@@ -1,0 +1,25 @@
+{
+  "leader": "Atlas",
+  "k": 2,
+  "minimum": 3,
+  "review_ids": [
+    "C",
+    "D",
+    "E"
+  ],
+  "condition": "Only if every review confirms and at most k unchecked labels are incorrect. Recompute after corrections.",
+  "rivals": [
+    {
+      "name": "Birch",
+      "margin": 4,
+      "worst_before_new_checks": 0,
+      "worst_if_confirmed": 2
+    },
+    {
+      "name": "Cedar",
+      "margin": 4,
+      "worst_before_new_checks": 0,
+      "worst_if_confirmed": 2
+    }
+  ]
+}
