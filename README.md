@@ -2,13 +2,21 @@
 
 **Muhammad Ahmad · Independent project · Working draft**
 
-Which reference labels must be checked to protect an accuracy winner? In one simulated contest a single label change could erase the lead, but ruling out every tie required 139 confirmations.
+A voting panel wins by two points. One wrong answer in the key could turn that win into a tie. In a simulation with 10,000 images, **139 different answers could each do it**. Benchmark Audit finds which labels need a second look.
 
-[Interactive example](https://benchmark-audit-ahmad.plaindawn65.chatgpt.site/) · [Paper](https://benchmark-audit-ahmad.plaindawn65.chatgpt.site/BenchmarkAudit.pdf) · [Python code and results](https://benchmark-audit-ahmad.plaindawn65.chatgpt.site/BenchmarkAudit.zip)
+[Try the browser demo](https://benchmark-audit-ahmad.plaindawn65.chatgpt.site/#csv) · [Read the paper](BenchmarkAudit.pdf) · [Explore the lab](LAB.md)
 
-## Reproduce the example
+## Try to overturn the result
 
-Install the dependencies in requirements.txt, then run `python plan.py example.csv 2`. Confirming C, D and E protects Atlas against both rivals if at most two unchecked labels are wrong. Any correction requires a fresh calculation. See the lab guide for the full experiment.
+Select **Load example** and set **k = 2**. Atlas gets all five answers right. Both rivals miss C, D and E. Change the recorded answers for C and D from 0 to 1 in a copy of [the example](example.csv). Atlas loses two points and both rivals gain two. All three now score 3 out of 5.
+
+Reset the example. This time, suppose a reviewer confirms C and D unchanged. Mark them trusted and run the audit again. **Only E remains.** Confirm E and neither rival has enough opportunities left to tie. If a reviewer finds an error, correct it and recompute the ranking.
+
+## When the shortcut fails
+
+Progress picks rows that help several comparisons at once. On one deliberately difficult example it chose **282 rows** where **66** were enough. See the appendix for the construction. Use the exact solver when the cost of extra reviews matters.
+
+For the exact answer on the original example, install the dependencies in requirements.txt and run `python plan.py example.csv 2`.
 
 ## Research status
 

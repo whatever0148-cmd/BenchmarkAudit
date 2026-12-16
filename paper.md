@@ -5,12 +5,12 @@ Muhammad Ahmad   /   Independent project   /   Working draft
 AI assistance disclosed on page 7. Independent validation pending.
 
 ### Abstract
-On a test of 10,000 images, one simulated voting panel beat its closest rival by two correct answers. A single change to the answer key could tie them. Yet a reviewer would have to confirm 139 labels to rule out every such tie. Which labels deserve that scrutiny when several systems compete?
+One answer can decide a contest. Which answer should a reviewer check? In a simulation on 10,000 images, the leading voting panel finished two points ahead. On 139 images, the leader agreed with the answer key and its closest rival did not. Changing any one of those labels to the rival’s answer would take a point from the leader and give one to the rival. To rule out a tie from a single error, a reviewer must check all 139.
 
-We seek the fewest labels whose confirmation would preserve a unique accuracy winner under any k further changes outside the list. We derive an exact test for a proposed list, show that minimum selection is easy for k = 1 but NP complete in its decision form for every fixed k ≥ 2, and give an integer program that shares checks across rivals. A simple shortcut counts how many rival review lists would shrink after each check. It matched the minimum on 170 of 172 initial cases and 136 of 156 follow up cases. Repeated runs share data and do not estimate a population success rate.
+For fixed predictions, we ask how few labels a reviewer must confirm to keep the winner strictly ahead if up to k other labels change. We give an exact test for a proposed list. Finding a shortest list is easy for k = 1. For every fixed k ≥ 2, the decision problem is NP complete. An integer program finds the minimum. A faster rule, Progress, favors checks that help several rivals at once. It matched the minimum in 170 of 172 initial cases and 136 of 156 follow up cases. The cases share data. These counts cannot predict how often the rule will succeed on a new benchmark.
 
 ### One decision, three checks
-Atlas gets five binary examples right. Birch misses A, C, D and E. Cedar misses B, C, D and E. Either rival can tie Atlas if two of its four misses change in its favor. Confirming C, D and E leaves each rival just one such opportunity. Two confirmations cannot suffice, since even Birch alone requires three.
+Atlas answers all five questions correctly. Birch misses A, C, D and E. Cedar misses B, C, D and E. If two of Birch’s misses turn out to be errors in the key, Birch ties Atlas. Even against Birch alone, we must confirm three of its four misses. Which three? Choose C, D and E. Cedar missed them too, so the same three checks protect both leads.
 
 @diagram
 
